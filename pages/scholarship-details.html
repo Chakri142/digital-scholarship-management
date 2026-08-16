@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Details — Digital Scholarship Management System | ScholarSetu</title>
+  <meta name="description" content="View comprehensive scheme guidelines, financial benefits, mandatory documents, and eligibility criteria.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body>
+
+  <!-- Top Gov Strip -->
+  <div class="gov-topbar">
+    <div class="container gov-topbar-inner">
+      <div class="gov-brand-strip">
+        <span class="gov-flag-icon"></span>
+        <span>Government of India &bull; Ministry of Education &bull; SDG 4</span>
+      </div>
+      <div class="gov-topbar-actions">
+        <a href="tel:1800118005"><i class="fas fa-phone-alt"></i> Helpdesk: 1800-11-8005</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/logos/emblem.svg" alt="National Emblem" class="brand-emblem">
+        <div class="brand-text">
+          <h1>Scholar<span>Setu</span></h1>
+          <span class="brand-subtitle">SCHOLARSHIP DETAILS & GUIDELINES</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="scholarships.html" class="nav-link active">Find Scholarships</a></li>
+          <li><a href="student-dashboard.html" class="nav-link">Student Portal</a></li>
+          <li><a href="login.html" class="nav-link">Portal Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth-group">
+        <a href="login.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="register.html" class="btn btn-accent"><i class="fas fa-user-plus"></i> Register</a>
+      </div>
+
+      <button class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Toggle Navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Details Page Content -->
+  <main class="container" style="padding: 3rem 1.5rem; flex: 1;">
+    <!-- Breadcrumb -->
+    <div class="d-flex align-items-center gap-2 mb-3" style="font-size: 0.85rem;">
+      <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+      <span class="text-muted">&bull;</span>
+      <a href="scholarships.html">Scholarships Directory</a>
+      <span class="text-muted">&bull;</span>
+      <span style="color: var(--primary-700); font-weight: 600;">Scheme Details</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem;" class="review-split-layout">
+      
+      <!-- Left Column: Guidelines, Benefits, Required Documents -->
+      <div>
+        <div class="card mb-4" style="padding: 2rem;">
+          <div class="d-flex align-items-center justify-between flex-wrap gap-2 mb-3">
+            <span class="badge badge-info" id="detailsCategory">Scheme Category</span>
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--danger-solid);">
+              <i class="far fa-clock"></i> Closes on: <span id="detailsDeadline">Loading...</span>
+            </span>
+          </div>
+
+          <h1 id="detailsTitle" style="font-size: 2rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.5rem; line-height: 1.25;">
+            Loading Scholarship Information...
+          </h1>
+          
+          <div id="detailsProvider" style="font-size: 0.92rem; color: var(--slate-600); font-weight: 600; margin-bottom: 1.5rem;">
+            Loading Provider...
+          </div>
+
+          <!-- Description -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.5rem;">
+              About the Scheme
+            </h3>
+            <p id="detailsDescription" style="font-size: 0.95rem; color: var(--slate-700); line-height: 1.6;">
+              Loading description...
+            </p>
+          </div>
+
+          <!-- Benefits -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.5rem;">
+              <i class="fas fa-gift text-success"></i> Financial Benefits & Coverage
+            </h3>
+            <div style="background: var(--accent-50); border: 1px solid var(--accent-100); border-radius: var(--radius-md); padding: 1.25rem;">
+              <p id="detailsBenefits" style="font-size: 0.95rem; color: var(--accent-600); font-weight: 600; margin: 0; line-height: 1.5;">
+                Loading benefits...
+              </p>
+            </div>
+          </div>
+
+          <!-- Eligibility Criteria -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.5rem;">
+              <i class="fas fa-user-check text-primary"></i> Eligibility Criteria
+            </h3>
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem;">
+              <p id="detailsEligibility" style="font-size: 0.92rem; color: var(--slate-800); margin: 0; line-height: 1.5;">
+                Loading eligibility...
+              </p>
+            </div>
+          </div>
+
+          <!-- Required Documents -->
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.75rem;">
+              <i class="fas fa-file-invoice text-primary"></i> Mandatory Documents to Upload
+            </h3>
+            <div id="detailsDocsList" style="display: flex; flex-direction: column; gap: 0.65rem;">
+              <!-- Dynamic Documents list -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column: Action Card, Key Highlights, Verification Flow -->
+      <div>
+        <div class="card mb-4" style="position: sticky; top: 90px; padding: 2rem;">
+          
+          <div style="text-align: center; margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-200);">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--slate-500); display: block; margin-bottom: 0.25rem;">Scholarship Grant</span>
+            <div id="detailsAmount" style="font-size: 2.2rem; font-weight: 900; color: var(--accent-600);">
+              ₹0 / year
+            </div>
+            <span class="badge badge-success mt-1"><i class="fas fa-check-circle"></i> Direct Benefit Transfer</span>
+          </div>
+
+          <!-- Key Metadata Grid -->
+          <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.75rem; font-size: 0.88rem;">
+            <div class="d-flex justify-between">
+              <span class="text-muted"><i class="fas fa-map-marker-alt"></i> State Domicile:</span>
+              <strong id="detailsState">All India</strong>
+            </div>
+            <div class="d-flex justify-between">
+              <span class="text-muted"><i class="fas fa-graduation-cap"></i> Target Level:</span>
+              <strong id="detailsLevel">Undergraduate</strong>
+            </div>
+            <div class="d-flex justify-between">
+              <span class="text-muted"><i class="fas fa-wallet"></i> Family Income Cap:</span>
+              <strong id="detailsIncomeLimit">₹2,50,000 / year</strong>
+            </div>
+            <div class="d-flex justify-between">
+              <span class="text-muted"><i class="fas fa-percentage"></i> Min Academic Score:</span>
+              <strong id="detailsMinScore">75% marks</strong>
+            </div>
+          </div>
+
+          <!-- Application CTAs -->
+          <div class="d-flex flex-column gap-2 mb-3">
+            <a href="application.html" id="btnApplyDetails" class="btn btn-accent btn-lg w-100">
+              <i class="fas fa-paper-plane"></i> Apply for Scholarship
+            </a>
+            <button id="btnBookmarkDetails" class="btn btn-outline w-100">
+              <i class="far fa-bookmark"></i> Save Scheme
+            </button>
+          </div>
+
+          <!-- Quick Help / Support Notice -->
+          <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1rem; font-size: 0.78rem; color: var(--slate-600); line-height: 1.4;">
+            <i class="fas fa-info-circle text-primary"></i> <strong>Note:</strong> Applying requires creating or logging into your student account. Document verification will be performed by your registered institution.
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Public Footer -->
+  <footer class="public-footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 National Digital Scholarship Portal (ScholarSetu). All Rights Reserved.</div>
+      <div class="academic-disclaimer">
+        <i class="fas fa-graduation-cap"></i> Case Study 4 — SDG 4: Digital Scholarship Management System.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/scholarships.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_SCHOLARSHIPS.renderDetailsPage();
+    });
+  </script>
+</body>
+</html>

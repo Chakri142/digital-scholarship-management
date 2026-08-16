@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institution Portal — Digital Scholarship Management System | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="sidebar-brand-logo">
+        <div class="sidebar-brand-text">
+          <h2>Scholar<span>Setu</span></h2>
+          <span class="sidebar-role-badge role-institution">Institution Portal</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu-wrapper">
+        <div class="sidebar-section-label">Verification Desk</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="institution-dashboard.html" class="sidebar-link active">
+              <i class="fas fa-clipboard-check"></i> Verification Queue
+            </a>
+          </li>
+          <li>
+            <a href="notifications.html" class="sidebar-link">
+              <i class="fas fa-bell"></i> Verification Alerts
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-section-label">Switch Role Demo</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="student-dashboard.html" class="sidebar-link">
+              <i class="fas fa-user-graduate"></i> Student View
+            </a>
+          </li>
+          <li>
+            <a href="authority-dashboard.html" class="sidebar-link">
+              <i class="fas fa-shield-alt"></i> Ministry Portal
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">RV</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Dr. Rameshwar Varma</div>
+            <div class="sidebar-user-role">VERIFICATION OFFICER</div>
+          </div>
+          <button class="sidebar-logout-btn" onclick="DSMS.logout()" title="Log out">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+      
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn"><i class="fas fa-bars"></i></button>
+          <div class="topbar-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search student name, roll number...">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="../index.html" class="btn btn-sm btn-outline"><i class="fas fa-home"></i> Home</a>
+          <button class="btn btn-sm btn-danger" onclick="DSMS.logout()">Logout</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--primary-900);">
+              Institution Verification Desk &bull; NIT Delhi
+            </h1>
+            <p class="page-subtitle">Verify student enrollment status, academic marksheets, attendance, and income certificates.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="DSMS_INSTITUTION.renderDashboard()">
+            <i class="fas fa-sync-alt"></i> Refresh Queue
+          </button>
+        </div>
+
+        <!-- Metric Stat Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-data">
+              <div class="metric-label">Applications Received</div>
+              <h3 id="instStatReceived">4</h3>
+              <span class="metric-trend trend-neutral"><i class="fas fa-users"></i> Total student submissions</span>
+            </div>
+            <div class="metric-icon-box bg-blue-soft">
+              <i class="fas fa-inbox"></i>
+            </div>
+          </div>
+
+          <div class="metric-card border-warning">
+            <div class="metric-data">
+              <div class="metric-label">Pending Verification</div>
+              <h3 id="instStatPending" style="color: var(--warning-solid);">1</h3>
+              <span class="metric-trend trend-neutral"><i class="fas fa-clock"></i> Action required</span>
+            </div>
+            <div class="metric-icon-box bg-yellow-soft">
+              <i class="fas fa-user-clock"></i>
+            </div>
+          </div>
+
+          <div class="metric-card border-success">
+            <div class="metric-data">
+              <div class="metric-label">Verified & Forwarded</div>
+              <h3 id="instStatVerified" style="color: var(--accent-600);">2</h3>
+              <span class="metric-trend trend-up"><i class="fas fa-check-circle"></i> Sent to Ministry</span>
+            </div>
+            <div class="metric-icon-box bg-green-soft">
+              <i class="fas fa-clipboard-check"></i>
+            </div>
+          </div>
+
+          <div class="metric-card border-danger">
+            <div class="metric-data">
+              <div class="metric-label">Rejected Applications</div>
+              <h3 id="instStatRejected" style="color: var(--danger-solid);">1</h3>
+              <span class="metric-trend trend-neutral"><i class="fas fa-times-circle"></i> Ineligible criteria</span>
+            </div>
+            <div class="metric-icon-box bg-red-soft">
+              <i class="fas fa-user-times"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-tasks text-primary"></i> Pending & Recent Student Verifications</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Application ID</th>
+                  <th>Student & Course</th>
+                  <th>Applied Scheme</th>
+                  <th>Academic Score</th>
+                  <th>Documents</th>
+                  <th>Current Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="instVerificationTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/institution.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_INSTITUTION.renderDashboard();
+    });
+  </script>
+</body>
+</html>

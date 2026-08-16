@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct Benefit Transfer (DBT) Disbursement — Ministry Portal | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="sidebar-brand-logo">
+        <div class="sidebar-brand-text">
+          <h2>Scholar<span>Setu</span></h2>
+          <span class="sidebar-role-badge role-authority">Ministry Authority</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu-wrapper">
+        <div class="sidebar-section-label">Executive Controls</div>
+        <ul class="sidebar-menu">
+          <li><a href="authority-dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Ministry Overview</a></li>
+          <li><a href="manage-scholarships.html" class="sidebar-link"><i class="fas fa-award"></i> Scheme Management</a></li>
+          <li><a href="disbursement.html" class="sidebar-link active"><i class="fas fa-money-check-alt"></i> DBT Disbursement</a></li>
+          <li><a href="reports.html" class="sidebar-link"><i class="fas fa-file-invoice"></i> Reports & Analytics</a></li>
+          <li><a href="notifications.html" class="sidebar-link"><i class="fas fa-bell"></i> System Alerts</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">PD</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Pooja Deshmukh (IAS)</div>
+            <div class="sidebar-user-role">SANCTIONING OFFICER</div>
+          </div>
+          <button class="sidebar-logout-btn" onclick="DSMS.logout()"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn"><i class="fas fa-bars"></i></button>
+          <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search DBT Txn, student..."></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm btn-outline" onclick="DSMS.logout()">Logout</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--primary-900);">
+              PFMS Direct Benefit Transfer (DBT) Disbursement
+            </h1>
+            <p class="page-subtitle">Batch process scholarship funds directly to students' verified Aadhaar-seeded bank accounts.</p>
+          </div>
+          <button class="btn btn-accent" onclick="DSMS_AUTHORITY.disburseSelectedBatch()">
+            <i class="fas fa-paper-plane"></i> Release & Disburse Batch
+          </button>
+        </div>
+
+        <!-- DBT Gateway Integration Notice -->
+        <div class="card mb-4" style="background: var(--accent-50); border: 1px solid var(--accent-100); padding: 1.25rem 1.5rem;">
+          <div class="d-flex align-items-center gap-3">
+            <i class="fas fa-university text-success" style="font-size: 2rem;"></i>
+            <div>
+              <h4 style="font-size: 1.05rem; color: var(--accent-600); margin-bottom: 0.2rem;">Public Financial Management System (PFMS) Active</h4>
+              <p style="font-size: 0.82rem; color: var(--slate-700); margin: 0;">
+                All disbursements are transmitted via encrypted RBI-NPCI rails with zero middleman deductions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disbursement Records Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-list text-primary"></i> DBT Batch Transaction Queue</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" checked onclick="document.querySelectorAll('.dbt-select-check').forEach(c => c.checked = this.checked)"></th>
+                  <th>Transaction ID (UTR)</th>
+                  <th>Student Beneficiary</th>
+                  <th>Disbursed Amount</th>
+                  <th>Bank Account Destination</th>
+                  <th>Payment Status</th>
+                  <th>Processed Date</th>
+                </tr>
+              </thead>
+              <tbody id="disbursementTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/authority.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_AUTHORITY.renderDisbursementPage();
+    });
+  </script>
+</body>
+</html>

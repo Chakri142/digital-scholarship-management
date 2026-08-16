@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Status Tracker — Digital Scholarship Management System | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body style="background: var(--slate-100);">
+
+  <!-- Topbar Header -->
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="brand-emblem">
+        <div class="brand-text">
+          <h1>Scholar<span>Setu</span></h1>
+          <span class="brand-subtitle">LIVE STATUS TRACKER</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="student-dashboard.html" class="btn btn-outline btn-sm">
+          <i class="fas fa-arrow-left"></i> My Dashboard
+        </a>
+        <button class="btn btn-sm btn-primary" onclick="window.print()">
+          <i class="fas fa-print"></i> Print Slip
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tracker Container -->
+  <main class="container" style="max-width: 900px; margin: 2.5rem auto 4rem; padding: 0 1rem;">
+    
+    <!-- Application Overview Card Header -->
+    <div class="card mb-4" style="border-radius: var(--radius-xl); box-shadow: var(--shadow-md); overflow: hidden;">
+      <div style="background: linear-gradient(135deg, #07192e 0%, #0b2545 60%, #134074 100%); color: #fff; padding: 2rem 2.5rem;">
+        <div class="d-flex align-items-center justify-between flex-wrap gap-2 mb-2">
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--teal-400); text-transform: uppercase; letter-spacing: 0.05em;">
+              Application Tracking Reference
+            </span>
+            <h1 id="trackerAppId" style="color: #fff; font-size: 2rem; font-family: monospace; font-weight: 900; margin: 0;">
+              SCH-2026-00125
+            </h1>
+          </div>
+          <div>
+            <span id="trackerStatusBadge" class="badge badge-warning" style="font-size: 0.88rem; padding: 0.4rem 1rem;">
+              <span class="badge-dot"></span> Under Verification
+            </span>
+          </div>
+        </div>
+        <h3 id="trackerSchemeName" style="color: #e2e8f0; font-size: 1.15rem; font-weight: 600; margin: 0;">
+          National Merit Support Scholarship Scheme
+        </h3>
+      </div>
+
+      <!-- Quick Metadata Bar -->
+      <div style="background: var(--white); padding: 1.25rem 2.5rem; border-bottom: 1px solid var(--slate-200); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--slate-400); font-weight: 600; display: block;">Applicant</span>
+          <strong id="trackerStudentName" style="font-size: 0.95rem; color: var(--slate-800);">Aarav Sharma</strong>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--slate-400); font-weight: 600; display: block;">Submitted Date</span>
+          <strong id="trackerSubmitDate" style="font-size: 0.95rem; color: var(--slate-800);">10 Aug 2026</strong>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--slate-400); font-weight: 600; display: block;">Institution</span>
+          <strong id="trackerInstitution" style="font-size: 0.95rem; color: var(--slate-800);">NIT Delhi</strong>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--slate-400); font-weight: 600; display: block;">Grant Amount</span>
+          <strong id="trackerAmount" style="font-size: 1.1rem; color: var(--accent-600); font-weight: 800;">₹50,000</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Status Timeline Section -->
+    <div class="card" style="padding: 2.5rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+      <div class="d-flex align-items-center justify-between mb-4 pb-2" style="border-bottom: 1px solid var(--slate-200);">
+        <div>
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--primary-900); margin: 0;">
+            <i class="fas fa-stream text-primary"></i> Verification & Disbursement Journey
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--slate-500); margin: 0;">
+            Synchronized across College Verification Officer and Ministry Sanctioning Board.
+          </p>
+        </div>
+        <button class="btn btn-sm btn-outline" onclick="DSMS_APPLICATIONS.renderApplicationStatusPage()">
+          <i class="fas fa-sync-alt"></i> Refresh Status
+        </button>
+      </div>
+
+      <!-- Timeline Container rendered by JS -->
+      <div class="timeline-tracker" id="timelineContainer">
+        <!-- Dynamic Timeline Steps -->
+      </div>
+    </div>
+
+    <!-- Quick Action / Switch Role Demonstration Help Box -->
+    <div class="card mt-4" style="background: var(--slate-50); border: 1px solid var(--slate-200); padding: 1.5rem;">
+      <h4 style="font-size: 1rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.35rem;">
+        <i class="fas fa-info-circle text-primary"></i> Interactive Multi-Role Simulation Guide
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1rem; line-height: 1.5;">
+        Want to test how this application moves to the next stage? Log into the <strong>Institution Portal</strong> (<a href="institution-dashboard.html">Go to Institution Portal</a>) to verify documents, and then the <strong>Ministry Portal</strong> (<a href="authority-dashboard.html">Go to Authority Portal</a>) to grant final sanction and trigger DBT disbursement.
+      </p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="institution-dashboard.html" class="btn btn-sm btn-outline"><i class="fas fa-university"></i> Switch to Institution View</a>
+        <a href="authority-dashboard.html" class="btn btn-sm btn-outline"><i class="fas fa-shield-alt"></i> Switch to Authority View</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/applications.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_APPLICATIONS.renderApplicationStatusPage();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Application Wizard — Digital Scholarship Portal | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body style="background: var(--slate-100);">
+
+  <!-- Dashboard Style Topbar -->
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="brand-emblem">
+        <div class="brand-text">
+          <h1>Scholar<span>Setu</span></h1>
+          <span class="brand-subtitle">APPLICATION ONBOARDING WIZARD</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="student-dashboard.html" class="btn btn-outline btn-sm">
+          <i class="fas fa-arrow-left"></i> Dashboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Application Main Container -->
+  <main class="container" style="max-width: 960px; margin: 2.5rem auto 4rem; padding: 0 1rem;">
+    
+    <!-- Scheme Selected Banner -->
+    <div class="card mb-4" style="background: linear-gradient(135deg, #07192e 0%, #0b2545 100%); color: #fff; padding: 1.5rem 2rem; border-radius: var(--radius-lg);">
+      <div class="d-flex align-items-center justify-between flex-wrap gap-2">
+        <div>
+          <span class="badge badge-info mb-1"><i class="fas fa-award"></i> Applying for Scheme</span>
+          <h2 id="wizardSchemeTitle" style="color: #fff; font-size: 1.4rem; margin: 0; font-weight: 800;">
+            National Merit Support Scholarship Scheme
+          </h2>
+        </div>
+        <div class="text-right">
+          <span style="font-size: 0.78rem; color: var(--slate-400); display: block;">Scholarship Benefit</span>
+          <span id="wizardSchemeAmount" style="font-size: 1.4rem; font-weight: 900; color: #34d399;">₹50,000 / year</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Step Stepper Component -->
+    <div class="wizard-stepper mb-4">
+      <div class="stepper-progress-bar" id="wizardProgressBar" style="width: 0%;"></div>
+
+      <div class="step-node active" id="stepNode1" onclick="DSMS_APPLICATIONS.goToStep(1)">
+        <div class="step-circle">1</div>
+        <div class="step-title">Personal Details</div>
+      </div>
+
+      <div class="step-node" id="stepNode2" onclick="DSMS_APPLICATIONS.goToStep(2)">
+        <div class="step-circle">2</div>
+        <div class="step-title">Academic Records</div>
+      </div>
+
+      <div class="step-node" id="stepNode3" onclick="DSMS_APPLICATIONS.goToStep(3)">
+        <div class="step-circle">3</div>
+        <div class="step-title">Financial & Bank</div>
+      </div>
+
+      <div class="step-node" id="stepNode4" onclick="DSMS_APPLICATIONS.goToStep(4)">
+        <div class="step-circle">4</div>
+        <div class="step-title">Document Upload</div>
+      </div>
+
+      <div class="step-node" id="stepNode5" onclick="DSMS_APPLICATIONS.goToStep(5)">
+        <div class="step-circle">5</div>
+        <div class="step-title">Review & Submit</div>
+      </div>
+    </div>
+
+    <!-- Step Wizard Form Container -->
+    <div class="card" style="padding: 2.5rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+      
+      <!-- ================= STEP 1: PERSONAL DETAILS ================= -->
+      <div id="stepPane1">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.25rem;">
+          Step 1: Personal & Identity Information
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--slate-500); margin-bottom: 1.5rem;">
+          Please ensure these details match your government identity proof (Aadhaar / National ID).
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" class="info-key-val-grid">
+          <div class="form-group">
+            <label class="form-label" for="appFullName">Full Legal Name <span class="required">*</span></label>
+            <input type="text" id="appFullName" class="form-control" placeholder="e.g. Aarav Sharma" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appEmail">Email Address <span class="required">*</span></label>
+            <input type="email" id="appEmail" class="form-control" placeholder="aarav.sharma@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appMobile">Mobile Phone Number <span class="required">*</span></label>
+            <input type="tel" id="appMobile" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appDob">Date of Birth <span class="required">*</span></label>
+            <input type="date" id="appDob" class="form-control" value="2004-05-14" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appGender">Gender</label>
+            <select id="appGender" class="form-select">
+              <option value="Male" selected>Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other / Transgender</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appCategory">Social Category</label>
+            <select id="appCategory" class="form-select">
+              <option value="General" selected>General / Unreserved</option>
+              <option value="OBC">Other Backward Class (OBC)</option>
+              <option value="SC">Scheduled Caste (SC)</option>
+              <option value="ST">Scheduled Tribe (ST)</option>
+              <option value="EWS">Economically Weaker Section (EWS)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label class="form-label" for="appAddress">Permanent Residential Address <span class="required">*</span></label>
+          <textarea id="appAddress" class="form-control" rows="2" placeholder="Street, City, State, PIN code">House 42, Sector 15, Rohini, New Delhi - 110085</textarea>
+        </div>
+
+        <div class="d-flex justify-between">
+          <a href="student-dashboard.html" class="btn btn-outline"><i class="fas fa-times"></i> Cancel</a>
+          <button type="button" class="btn btn-primary" onclick="DSMS_APPLICATIONS.goToStep(2)">
+            Proceed to Academic Info <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= STEP 2: ACADEMIC DETAILS ================= -->
+      <div id="stepPane2" style="display: none;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.25rem;">
+          Step 2: Educational & Academic standing
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--slate-500); margin-bottom: 1.5rem;">
+          Your educational institution will physically and digitally verify these records against enrollment records.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" class="info-key-val-grid">
+          <div class="form-group">
+            <label class="form-label" for="appInstitution">Enrolled Institution <span class="required">*</span></label>
+            <select id="appInstitution" class="form-select" required>
+              <option value="National Institute of Technology, Delhi" selected>National Institute of Technology, Delhi</option>
+              <option value="Delhi Technological University">Delhi Technological University</option>
+              <option value="Indian Institute of Technology, Bombay">Indian Institute of Technology, Bombay</option>
+              <option value="College of Engineering, Pune">College of Engineering, Pune</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appCourse">Course / Branch of Study <span class="required">*</span></label>
+            <input type="text" id="appCourse" class="form-control" placeholder="e.g. B.Tech Computer Science" value="B.Tech Computer Science" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appYear">Current Year / Semester <span class="required">*</span></label>
+            <select id="appYear" class="form-select" required>
+              <option value="1st Year">1st Year (Sem 1 & 2)</option>
+              <option value="2nd Year">2nd Year (Sem 3 & 4)</option>
+              <option value="3rd Year" selected>3rd Year (Sem 5 & 6)</option>
+              <option value="4th Year">4th Year (Sem 7 & 8)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appRegNo">Institutional Registration / Roll No <span class="required">*</span></label>
+            <input type="text" id="appRegNo" class="form-control" placeholder="e.g. NITD-2023-CS-084" value="NITD-2023-CS-084" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appScore">Previous Qualifying Exam Marks / Percentage <span class="required">*</span></label>
+            <input type="number" id="appScore" class="form-control" placeholder="e.g. 88.4" value="88.4" step="0.1" min="0" max="100" required>
+            <div class="form-hint">Must meet or exceed scheme minimum cutoff.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appAdmissionYear">Year of Admission</label>
+            <input type="number" id="appAdmissionYear" class="form-control" value="2023">
+          </div>
+        </div>
+
+        <div class="d-flex justify-between mt-4">
+          <button type="button" class="btn btn-outline" onclick="DSMS_APPLICATIONS.goToStep(1)">
+            <i class="fas fa-arrow-left"></i> Previous Step
+          </button>
+          <button type="button" class="btn btn-primary" onclick="DSMS_APPLICATIONS.goToStep(3)">
+            Proceed to Financial Info <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= STEP 3: FINANCIAL & BANK DETAILS ================= -->
+      <div id="stepPane3" style="display: none;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.25rem;">
+          Step 3: Income & Direct Benefit Transfer (DBT) Bank Account
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--slate-500); margin-bottom: 1.5rem;">
+          Funds will be disbursed directly to this Aadhaar-linked active bank account via the PFMS gateway.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" class="info-key-val-grid">
+          <div class="form-group">
+            <label class="form-label" for="appFamilyIncome">Annual Family Income (in INR) <span class="required">*</span></label>
+            <input type="number" id="appFamilyIncome" class="form-control" placeholder="e.g. 180000" value="180000" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appIncomeCertNo">Income Certificate Reference Number <span class="required">*</span></label>
+            <input type="text" id="appIncomeCertNo" class="form-control" placeholder="e.g. INC/DEL/2026/09941" value="INC/DEL/2026/09941" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appBankName">Bank Name <span class="required">*</span></label>
+            <input type="text" id="appBankName" class="form-control" placeholder="e.g. State Bank of India" value="State Bank of India" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appAccountNo">Bank Account Number <span class="required">*</span></label>
+            <input type="text" id="appAccountNo" class="form-control" placeholder="e.g. 30894567128921" value="30894567128921" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appIfsc">Bank IFSC Code <span class="required">*</span></label>
+            <input type="text" id="appIfsc" class="form-control" placeholder="e.g. SBIN0004123" value="SBIN0004123" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="appAadhaarLinked">Aadhaar Seeding Status</label>
+            <select id="appAadhaarLinked" class="form-select">
+              <option value="Yes" selected>Yes, Account is Aadhaar Seeded for DBT</option>
+              <option value="No">No, Awaiting Seeding</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex justify-between mt-4">
+          <button type="button" class="btn btn-outline" onclick="DSMS_APPLICATIONS.goToStep(2)">
+            <i class="fas fa-arrow-left"></i> Previous Step
+          </button>
+          <button type="button" class="btn btn-primary" onclick="DSMS_APPLICATIONS.goToStep(4)">
+            Proceed to Document Upload <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= STEP 4: DOCUMENT UPLOADS ================= -->
+      <div id="stepPane4" style="display: none;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.25rem;">
+          Step 4: Upload Verification Certificates
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--slate-500); margin-bottom: 1.5rem;">
+          Upload clear scanned PDF/JPEG copies. (Simulated attachment for frontend demo).
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" class="info-key-val-grid">
+          
+          <!-- Aadhaar Card -->
+          <div class="upload-card">
+            <i class="fas fa-id-card upload-icon text-primary"></i>
+            <div class="upload-label">Aadhaar / National ID Proof <span class="text-danger">*</span></div>
+            <div class="upload-hint">PDF or JPG up to 2MB</div>
+            <input type="file" id="fileDocAadhaar" style="display: none;" onchange="DSMS_APPLICATIONS.handleFileSelect(this, 'previewAadhaar', 'Aadhaar Identity Proof')">
+            <button type="button" class="btn btn-sm btn-outline mt-2" onclick="document.getElementById('fileDocAadhaar').click()">
+              <i class="fas fa-paperclip"></i> Select File
+            </button>
+            <div id="previewAadhaar">
+              <div class="file-preview-chip">
+                <span class="file-name"><i class="fas fa-file-pdf text-danger"></i> aadhaar_aarav_sharma.pdf (1.2 MB)</span>
+                <span class="badge badge-success"><i class="fas fa-check"></i> Attached</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Income Certificate -->
+          <div class="upload-card">
+            <i class="fas fa-file-invoice-dollar upload-icon text-success"></i>
+            <div class="upload-label">Income Certificate (Tehsildar issued) <span class="text-danger">*</span></div>
+            <div class="upload-hint">Issued within current financial year</div>
+            <input type="file" id="fileDocIncome" style="display: none;" onchange="DSMS_APPLICATIONS.handleFileSelect(this, 'previewIncome', 'Income Certificate')">
+            <button type="button" class="btn btn-sm btn-outline mt-2" onclick="document.getElementById('fileDocIncome').click()">
+              <i class="fas fa-paperclip"></i> Select File
+            </button>
+            <div id="previewIncome">
+              <div class="file-preview-chip">
+                <span class="file-name"><i class="fas fa-file-pdf text-danger"></i> income_cert_2026_tehsildar.pdf (850 KB)</span>
+                <span class="badge badge-success"><i class="fas fa-check"></i> Attached</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Marksheet -->
+          <div class="upload-card">
+            <i class="fas fa-graduation-cap upload-icon text-warning"></i>
+            <div class="upload-label">Previous Semester Marksheet / Degree <span class="text-danger">*</span></div>
+            <div class="upload-hint">Self-attested transcript copy</div>
+            <input type="file" id="fileDocMarks" style="display: none;" onchange="DSMS_APPLICATIONS.handleFileSelect(this, 'previewMarks', 'Academic Marksheet')">
+            <button type="button" class="btn btn-sm btn-outline mt-2" onclick="document.getElementById('fileDocMarks').click()">
+              <i class="fas fa-paperclip"></i> Select File
+            </button>
+            <div id="previewMarks">
+              <div class="file-preview-chip">
+                <span class="file-name"><i class="fas fa-file-pdf text-danger"></i> btech_sem4_gradesheet.pdf (2.1 MB)</span>
+                <span class="badge badge-success"><i class="fas fa-check"></i> Attached</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank Document -->
+          <div class="upload-card">
+            <i class="fas fa-university upload-icon text-info"></i>
+            <div class="upload-label">Bank Passbook Front Page / Cancelled Cheque <span class="text-danger">*</span></div>
+            <div class="upload-hint">Must show Account Number & IFSC</div>
+            <input type="file" id="fileDocBank" style="display: none;" onchange="DSMS_APPLICATIONS.handleFileSelect(this, 'previewBank', 'Bank Passbook')">
+            <button type="button" class="btn btn-sm btn-outline mt-2" onclick="document.getElementById('fileDocBank').click()">
+              <i class="fas fa-paperclip"></i> Select File
+            </button>
+            <div id="previewBank">
+              <div class="file-preview-chip">
+                <span class="file-name"><i class="fas fa-file-pdf text-danger"></i> sbi_passbook_frontpage.pdf (920 KB)</span>
+                <span class="badge badge-success"><i class="fas fa-check"></i> Attached</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="d-flex justify-between mt-4">
+          <button type="button" class="btn btn-outline" onclick="DSMS_APPLICATIONS.goToStep(3)">
+            <i class="fas fa-arrow-left"></i> Previous Step
+          </button>
+          <button type="button" class="btn btn-primary" onclick="DSMS_APPLICATIONS.goToStep(5)">
+            Review Final Application <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= STEP 5: REVIEW & SUBMIT ================= -->
+      <div id="stepPane5" style="display: none;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-900); margin-bottom: 0.25rem;">
+          Step 5: Review & Submit Application
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--slate-500); margin-bottom: 1.5rem;">
+          Verify all information before final submission. Once submitted, your application is locked and routed to your institution for verification.
+        </p>
+
+        <!-- Summary Boxes -->
+        <div class="info-section-card mb-3">
+          <div class="info-section-title"><i class="fas fa-award text-primary"></i> Applied Scheme</div>
+          <div class="d-flex justify-between flex-wrap gap-2">
+            <div>
+              <h4 id="reviewSchemeName" style="font-size: 1.15rem; color: var(--primary-900); margin: 0;">National Merit Support Scheme</h4>
+              <span class="text-muted" style="font-size: 0.82rem;">Central Sector Scholarship</span>
+            </div>
+            <div class="text-right">
+              <span id="reviewAmount" style="font-size: 1.2rem; font-weight: 800; color: var(--accent-600);">₹50,000 / year</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section-card mb-3">
+          <div class="info-section-title"><i class="fas fa-user text-primary"></i> Applicant Summary</div>
+          <div class="info-key-val-grid">
+            <div class="info-item">
+              <div class="label">Full Name</div>
+              <div class="value" id="reviewFullName">Aarav Sharma</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Email Address</div>
+              <div class="value" id="reviewEmail">student@demo.com</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Mobile</div>
+              <div class="value" id="reviewPhone">+91 98765 43210</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Enrolled Institution</div>
+              <div class="value" id="reviewInstitution">National Institute of Technology, Delhi</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Course & Score</div>
+              <div class="value"><span id="reviewCourse">B.Tech CS</span> (<span id="reviewScore">88.4%</span>)</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Family Income</div>
+              <div class="value" id="reviewIncome">₹1,80,000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section-card mb-3">
+          <div class="info-section-title"><i class="fas fa-university text-primary"></i> DBT Bank Account Details</div>
+          <div class="info-item">
+            <div class="label">Beneficiary Account</div>
+            <div class="value" id="reviewBank">State Bank of India (A/c: 30894567128921, IFSC: SBIN0004123)</div>
+          </div>
+        </div>
+
+        <div class="info-section-card mb-4">
+          <div class="info-section-title"><i class="fas fa-folder-open text-primary"></i> Uploaded Documents Manifest</div>
+          <div id="reviewDocsList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Declaration checkbox -->
+        <div class="form-check mb-4 p-3" style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md);">
+          <input type="checkbox" id="appDeclaration" checked required>
+          <label class="form-check-label" for="appDeclaration" style="font-size: 0.85rem; font-weight: 600; color: var(--slate-800);">
+            I hereby certify that all information submitted is true to the best of my knowledge. I understand that submitting false declarations will result in cancellation and recovery of scholarship grants.
+          </label>
+        </div>
+
+        <div class="d-flex justify-between">
+          <button type="button" class="btn btn-outline" onclick="DSMS_APPLICATIONS.goToStep(4)">
+            <i class="fas fa-arrow-left"></i> Previous Step
+          </button>
+          <button type="button" id="btnFinalSubmitApp" class="btn btn-accent btn-lg" onclick="DSMS_APPLICATIONS.submitFinalApplication(event)">
+            <i class="fas fa-paper-plane"></i> Submit Application Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/applications.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_APPLICATIONS.initApplicationWizard();
+    });
+  </script>
+</body>
+</html>

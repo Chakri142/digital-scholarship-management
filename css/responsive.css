@@ -1,0 +1,231 @@
+/* ==========================================================================
+   SCHOLARSETU - RESPONSIVE STYLES
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .process-step-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .review-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .dashboard-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dashboard-topbar {
+    padding: 0 1.25rem;
+  }
+
+  .dashboard-content {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* Tablets & Mobile Screens (max-width: 768px) */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  .public-navbar .nav-links,
+  .public-navbar .nav-auth-group {
+    display: none !important;
+  }
+
+  .mobile-toggle-btn {
+    display: block !important;
+  }
+
+  /* Mobile Drawer Menu strictly on mobile */
+  .mobile-drawer {
+    display: flex !important;
+    position: fixed;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    border-bottom: 2px solid var(--brand-navy-800);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+    transform: translateY(-130%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 980;
+  }
+
+  .mobile-drawer.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav-links a {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--slate-800);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    display: block;
+  }
+
+  .mobile-nav-links a:hover {
+    background: var(--slate-100);
+    color: var(--brand-blue-500);
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .hero-trust-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .process-step-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ministry-flex {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-stepper {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+  }
+
+  .wizard-stepper::before,
+  .stepper-progress-bar {
+    display: none;
+  }
+
+  .step-node {
+    flex-shrink: 0;
+    min-width: 80px;
+  }
+
+  .info-key-val-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-decision-sticky-bar {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .review-decision-sticky-bar .d-flex {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .review-decision-sticky-bar .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Small Mobile Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-trust-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Print Stylesheet */
+@media print {
+  .dashboard-sidebar,
+  .dashboard-topbar,
+  .gov-topbar,
+  .public-navbar,
+  .public-footer,
+  .btn,
+  .review-decision-sticky-bar,
+  .toast-container,
+  .news-ticker-strip {
+    display: none !important;
+  }
+
+  body, .dashboard-container, .dashboard-main, .dashboard-content {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card, .timeline-content-card, .info-section-card {
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+  }
+}

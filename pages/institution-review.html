@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institution Application Review — Digital Scholarship Portal | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body style="background: var(--slate-100);">
+
+  <!-- Topbar Header -->
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="brand-emblem">
+        <div class="brand-text">
+          <h1>Scholar<span>Setu</span></h1>
+          <span class="brand-subtitle">INSTITUTIONAL VERIFICATION DESK</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="institution-dashboard.html" class="btn btn-outline btn-sm">
+          <i class="fas fa-arrow-left"></i> Back to Queue
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Review Container -->
+  <main class="container" style="max-width: 1040px; margin: 2.5rem auto 4rem; padding: 0 1rem;">
+    
+    <!-- Application Header Card -->
+    <div class="card mb-4" style="background: linear-gradient(135deg, #07192e 0%, #0b2545 60%, #134074 100%); color: #fff; padding: 2rem; border-radius: var(--radius-xl);">
+      <div class="d-flex align-items-center justify-between flex-wrap gap-2 mb-2">
+        <div>
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--teal-400); text-transform: uppercase;">
+            Verification Review Mode
+          </span>
+          <h1 id="reviewAppId" style="color: #fff; font-size: 1.8rem; font-family: monospace; font-weight: 900; margin: 0;">
+            SCH-2026-00125
+          </h1>
+        </div>
+        <div>
+          <span id="reviewStatusBadge" class="badge badge-warning" style="font-size: 0.88rem; padding: 0.4rem 1rem;">
+            Under Institution Verification
+          </span>
+        </div>
+      </div>
+      <h3 id="reviewSchemeTitle" style="color: #e2e8f0; font-size: 1.15rem; font-weight: 600; margin: 0;">
+        National Merit Support Scholarship Scheme
+      </h3>
+    </div>
+
+    <!-- Review Split Layout -->
+    <div class="review-split-layout">
+      
+      <!-- Left Column: Student Academic & Financial Standing -->
+      <div>
+        <!-- Student Information Card -->
+        <div class="info-section-card">
+          <div class="info-section-title"><i class="fas fa-user-graduate text-primary"></i> 1. Student Identity & Enrollment</div>
+          <div class="info-key-val-grid">
+            <div class="info-item">
+              <div class="label">Full Legal Name</div>
+              <div class="value" id="studentName">Aarav Sharma</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Roll Number</div>
+              <div class="value" id="studentRoll">NITD-2023-CS-084</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Email Address</div>
+              <div class="value" id="studentEmail">student@demo.com</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Mobile Number</div>
+              <div class="value" id="studentPhone">+91 98765 43210</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Enrolled Degree / Course</div>
+              <div class="value" id="studentCourse">B.Tech Computer Science</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Qualifying Score</div>
+              <div class="value text-success" id="studentScore">88.4% (Eligible)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial & Bank Details Card -->
+        <div class="info-section-card">
+          <div class="info-section-title"><i class="fas fa-wallet text-primary"></i> 2. Economic Criteria & Income Verification</div>
+          <div class="info-key-val-grid">
+            <div class="info-item">
+              <div class="label">Annual Family Income</div>
+              <div class="value text-primary" id="studentIncome">₹1,80,000 / year</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Income Cert Reference</div>
+              <div class="value" id="studentCertNo">INC/DEL/2026/09941</div>
+            </div>
+            <div class="info-item" style="grid-column: 1 / -1;">
+              <div class="label">DBT Bank Account</div>
+              <div class="value" id="studentBank">State Bank of India (A/c: 30894567128921, IFSC: SBIN0004123)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Document Inspection & Verification List -->
+      <div>
+        <div class="info-section-card">
+          <div class="info-section-title"><i class="fas fa-file-check text-primary"></i> 3. Submitted Certificate Inspection</div>
+          <p style="font-size: 0.82rem; color: var(--slate-500); margin-bottom: 1rem;">
+            Inspect each uploaded certificate to verify authenticity against college records.
+          </p>
+
+          <div id="institutionDocReviewList">
+            <!-- Populated dynamically with doc inspect items -->
+          </div>
+        </div>
+
+        <!-- Institutional Verification Checklist -->
+        <div class="info-section-card" style="background: var(--slate-50);">
+          <div class="info-section-title"><i class="fas fa-tasks text-primary"></i> Institutional Verification Checklist</div>
+          <div class="form-check mb-2">
+            <input type="checkbox" id="checkEnrollment" checked>
+            <label class="form-check-label" for="checkEnrollment" style="font-size: 0.85rem;">
+              Student is actively enrolled with >75% attendance.
+            </label>
+          </div>
+          <div class="form-check mb-2">
+            <input type="checkbox" id="checkMarksheet" checked>
+            <label class="form-check-label" for="checkMarksheet" style="font-size: 0.85rem;">
+              Previous semester marksheet verified against registrar database.
+            </label>
+          </div>
+          <div class="form-check mb-2">
+            <input type="checkbox" id="checkIncome" checked>
+            <label class="form-check-label" for="checkIncome" style="font-size: 0.85rem;">
+              Income certificate verified below scheme ceiling limit.
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sticky Decision Action Bar -->
+    <div class="review-decision-sticky-bar">
+      <div>
+        <strong style="color: var(--primary-900); display: block;">Institutional Action Decision</strong>
+        <span style="font-size: 0.78rem; color: var(--slate-500);">Forwarding will route application directly to Ministry Sanctioning Board.</span>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline" onclick="DSMS_INSTITUTION.requestCorrection()">
+          <i class="fas fa-question-circle"></i> Request Correction
+        </button>
+        <button type="button" class="btn btn-danger" onclick="DSMS_INSTITUTION.openRejectModal()">
+          <i class="fas fa-times-circle"></i> Reject Application
+        </button>
+        <button type="button" class="btn btn-success" onclick="DSMS_INSTITUTION.approveVerification()">
+          <i class="fas fa-check-circle"></i> Verify & Forward to Ministry
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Rejection Reason Modal Dialog -->
+  <div class="modal-backdrop" id="rejectReasonModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title text-danger"><i class="fas fa-exclamation-triangle"></i> Reject Application Verification</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 1rem;">
+          Please state the specific official reason for rejecting this student application. The remarks will be logged in the audit trail and sent to the student.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="rejectionReasonText">Official Rejection Reason <span class="required">*</span></label>
+          <textarea id="rejectionReasonText" class="form-control" rows="3" placeholder="e.g. Student marks in semester transcript do not meet the minimum 75% scheme cutoff."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close-modal>Cancel</button>
+        <button class="btn btn-danger" onclick="DSMS_INSTITUTION.confirmRejection()">
+          Confirm Rejection & Notify Student
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/applications.js"></script>
+  <script src="../js/institution.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_INSTITUTION.renderReviewPage();
+    });
+  </script>
+</body>
+</html>

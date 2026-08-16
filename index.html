@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarSetu — Centralized Digital Scholarship Management Portal | SDG 4</title>
+  <meta name="description" content="Centralized digital scholarship portal connecting Students, Educational Institutions, and Government Authorities for transparent application processing, document verification, and direct fund disbursement.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logos/emblem.svg">
+</head>
+<body>
+
+  <!-- Top Government Accessibility Banner -->
+  <div class="gov-topbar">
+    <div class="container gov-topbar-inner">
+      <div class="gov-brand-strip">
+        <span class="gov-flag-icon"></span>
+        <span>Government of India &bull; National Digital Education Initiative &bull; SDG 4</span>
+      </div>
+      <div class="gov-topbar-actions">
+        <a href="#quickPortalWidget"><i class="fas fa-search-location"></i> Quick Status Track</a>
+        <a href="tel:1800118005"><i class="fas fa-phone-alt"></i> Toll Free: 1800-11-8005</a>
+        <div class="accessibility-controls">
+          <span>Text:</span>
+          <button class="access-btn" id="btnFontDecrease" title="Decrease font size">A-</button>
+          <button class="access-btn" id="btnFontReset" title="Reset font size">A</button>
+          <button class="access-btn" id="btnFontIncrease" title="Increase font size">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="assets/logos/emblem.svg" alt="National Emblem" class="brand-emblem">
+        <div class="brand-text">
+          <h1>Scholar<span>Setu</span></h1>
+          <span class="brand-subtitle">CENTRALIZED SCHOLARSHIP PORTAL</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="pages/scholarships.html" class="nav-link"><i class="fas fa-search"></i> Scholarships</a></li>
+          <li><a href="#howItWorks" class="nav-link"><i class="fas fa-stream"></i> How It Works</a></li>
+          <li><a href="#sdgMission" class="nav-link"><i class="fas fa-globe"></i> SDG 4</a></li>
+          <li><a href="#faqSection" class="nav-link"><i class="fas fa-question-circle"></i> FAQs</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth Controls -->
+      <div class="nav-auth-group">
+        <a href="pages/login.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Portal Login</a>
+        <a href="pages/register.html" class="btn btn-accent"><i class="fas fa-user-plus"></i> Student Register</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Toggle Navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu (Strictly hidden on desktop via CSS) -->
+    <div class="mobile-drawer" id="mobileNavDrawer">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="pages/scholarships.html"><i class="fas fa-search"></i> Scholarships</a></li>
+        <li><a href="#howItWorks"><i class="fas fa-stream"></i> How It Works</a></li>
+        <li><a href="#sdgMission"><i class="fas fa-globe"></i> SDG 4 Mission</a></li>
+        <li><a href="#faqSection"><i class="fas fa-question-circle"></i> FAQs & Help</a></li>
+      </ul>
+      <div class="d-flex flex-column gap-2 mt-2">
+        <a href="pages/login.html" class="btn btn-primary w-100"><i class="fas fa-sign-in-alt"></i> Portal Login</a>
+        <a href="pages/register.html" class="btn btn-accent w-100"><i class="fas fa-user-plus"></i> Student Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Notice & News Ticker -->
+  <div class="news-ticker-strip">
+    <div class="container ticker-wrap">
+      <span class="ticker-badge"><i class="fas fa-bullhorn"></i> Live Updates</span>
+      <div style="overflow: hidden; flex: 1;">
+        <div class="ticker-content">
+          <span class="ticker-item"><i class="fas fa-check-circle text-success"></i> National Merit Support Scheme 2026-27 is now accepting new applications.</span>
+          <span class="ticker-item"><i class="fas fa-clock text-warning"></i> Last date for STEM Innovation Fellowship submissions extended to 15th Nov 2026.</span>
+          <span class="ticker-item"><i class="fas fa-shield-alt text-primary"></i> 100% Aadhaar-linked Direct Benefit Transfer (DBT) enabled for all approved schemes.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      
+      <!-- Left Column: Hero Content & CTAs -->
+      <div>
+        <div class="hero-badge">
+          <span class="beacon"></span> AY 2026-27 Applications Now Live
+        </div>
+        <h1 class="hero-title">
+          Empowering Students Through <span>Digital Scholarships</span>
+        </h1>
+        <p class="hero-desc">
+          Discover scholarships, apply online with automated eligibility checks, upload verified digital documents, and track direct DBT fund disbursements in one transparent, centralized platform.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="pages/scholarships.html" class="btn btn-accent btn-lg">
+            <i class="fas fa-search"></i> Find Scholarships
+          </a>
+          <a href="pages/login.html" class="btn btn-outline btn-lg">
+            <i class="fas fa-rocket"></i> Launch Demo Portal
+          </a>
+        </div>
+
+        <div class="hero-trust-metrics">
+          <div class="trust-item">
+            <h4>150+</h4>
+            <p>Active Schemes</p>
+          </div>
+          <div class="trust-item">
+            <h4>25,000+</h4>
+            <p>Students Funded</p>
+          </div>
+          <div class="trust-item">
+            <h4>18,500+</h4>
+            <p>Verified Online</p>
+          </div>
+          <div class="trust-item">
+            <h4>95%</h4>
+            <p>Paperless Flow</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive 3-Tab Portal Card -->
+      <div class="hero-widget-card" id="quickPortalWidget">
+        
+        <!-- Tab Navigation -->
+        <div class="hero-tab-nav">
+          <button class="hero-tab-btn active" id="tabBtnTrack" onclick="switchHeroTab('track')">
+            <i class="fas fa-barcode"></i> Track App
+          </button>
+          <button class="hero-tab-btn" id="tabBtnSearch" onclick="switchHeroTab('search')">
+            <i class="fas fa-search"></i> Quick Search
+          </button>
+          <button class="hero-tab-btn" id="tabBtnEligibility" onclick="switchHeroTab('eligibility')">
+            <i class="fas fa-calculator"></i> Eligibility
+          </button>
+        </div>
+
+        <!-- Tab 1: Live Track -->
+        <div id="tabContentTrack">
+          <div style="background: rgba(255,255,255,0.95); border-radius: var(--radius-lg); padding: 1.5rem; color: var(--slate-800); box-shadow: var(--shadow-md);">
+            <div class="d-flex justify-between align-items-center mb-2">
+              <span class="badge badge-success"><i class="fas fa-check-circle"></i> PFMS Direct Benefit</span>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-navy-700);">Live Pipeline</span>
+            </div>
+
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--slate-800); display: block; margin-bottom: 0.4rem;">
+              Enter Application Reference ID:
+            </label>
+            <div class="d-flex gap-2 mb-3">
+              <input type="text" id="quickTrackInput" class="form-control" placeholder="e.g. SCH-2026-00125" value="SCH-2026-00125">
+              <button class="btn btn-primary" onclick="handleQuickTrack()">Track</button>
+            </div>
+
+            <!-- Mini progress demo preview -->
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 0.85rem;">
+              <div class="d-flex justify-between mb-1" style="font-size: 0.8rem; font-weight: 700;">
+                <span>SCH-2026-00125 (Aarav Sharma)</span>
+                <span class="text-warning">Under Verification</span>
+              </div>
+              <div style="height: 6px; background: var(--slate-200); border-radius: 3px; overflow: hidden; margin-bottom: 0.4rem;">
+                <div style="width: 45%; height: 100%; background: linear-gradient(90deg, var(--accent-teal-500), var(--accent-emerald-500));"></div>
+              </div>
+              <div class="d-flex justify-between" style="font-size: 0.72rem; color: var(--slate-500);">
+                <span>College Review</span>
+                <span style="color: var(--brand-navy-800); font-weight: 700;">Gov Sanction</span>
+                <span>DBT Credit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Quick Search -->
+        <div id="tabContentSearch" style="display: none;">
+          <div style="background: rgba(255,255,255,0.95); border-radius: var(--radius-lg); padding: 1.5rem; color: var(--slate-800);">
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.75rem;">Quick Scheme Finder</h4>
+            <div class="form-group mb-2">
+              <input type="text" id="heroSearchKeyword" class="form-control" placeholder="Enter course, degree, or category...">
+            </div>
+            <div class="form-group mb-3">
+              <select id="heroSearchCategory" class="form-select">
+                <option value="all">All Scheme Categories</option>
+                <option value="Merit-cum-Means">Merit-cum-Means</option>
+                <option value="Technical & Research">STEM & Technical</option>
+                <option value="Special Support">Women in Technology</option>
+                <option value="Social Welfare">Social Welfare</option>
+              </select>
+            </div>
+            <button class="btn btn-accent w-100" onclick="handleHeroSearch()">
+              <i class="fas fa-filter"></i> Search Schemes
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Eligibility Estimator -->
+        <div id="tabContentEligibility" style="display: none;">
+          <div style="background: rgba(255,255,255,0.95); border-radius: var(--radius-lg); padding: 1.5rem; color: var(--slate-800);">
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.5rem;">60-Sec Eligibility Check</h4>
+            <div class="form-group mb-2">
+              <label class="form-label mb-1" style="font-size: 0.8rem;">Previous Academic Score (%)</label>
+              <input type="number" id="eligibilityScore" class="form-control" placeholder="e.g. 85" value="82">
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label mb-1" style="font-size: 0.8rem;">Annual Family Income (INR)</label>
+              <input type="number" id="eligibilityIncome" class="form-control" placeholder="e.g. 200000" value="180000">
+            </div>
+            <button class="btn btn-primary w-100" onclick="checkInstantEligibility()">
+              <i class="fas fa-check-circle"></i> Check Matching Schemes
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Partner Ministries & Accreditation Strip -->
+  <section class="ministry-partners-strip">
+    <div class="container ministry-flex">
+      <span class="ministry-tag"><i class="fas fa-shield-alt"></i> Unified Ministry Rails</span>
+      <div class="ministry-badge-item">
+        <i class="fas fa-landmark"></i> Ministry of Education
+      </div>
+      <div class="ministry-badge-item">
+        <i class="fas fa-microscope"></i> Dept of Science & Tech (DST)
+      </div>
+      <div class="ministry-badge-item">
+        <i class="fas fa-graduation-cap"></i> AICTE & UGC Approved
+      </div>
+      <div class="ministry-badge-item">
+        <i class="fas fa-hand-holding-heart"></i> Ministry of Social Justice
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="container" id="howItWorks" style="padding: 5rem 1.5rem;">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-bolt"></i> Streamlined Workflow</span>
+      <h2 class="section-title">How Digital Scholarship Works</h2>
+      <p class="section-subtitle">
+        A seamless 4-step digital workflow that completely eliminates physical paperwork, verification bottlenecks, and disbursement delays.
+      </p>
+    </div>
+
+    <div class="process-step-grid">
+      <!-- Step 1 -->
+      <div class="process-step-card">
+        <span class="step-num-pill">01</span>
+        <div class="metric-icon-box bg-blue-soft" style="width: 54px; height: 54px; font-size: 1.4rem; margin: 0.5rem auto 1.25rem;">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">
+          Register Profile
+        </h3>
+        <p style="font-size: 0.86rem; color: var(--slate-600); margin: 0;">
+          Create your student profile with Aadhaar, college roll number, and academic credentials.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="process-step-card">
+        <span class="step-num-pill">02</span>
+        <div class="metric-icon-box bg-teal-soft" style="width: 54px; height: 54px; font-size: 1.4rem; margin: 0.5rem auto 1.25rem;">
+          <i class="fas fa-search-plus"></i>
+        </div>
+        <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">
+          Discover & Match
+        </h3>
+        <p style="font-size: 0.86rem; color: var(--slate-600); margin: 0;">
+          Filter 150+ schemes by state, income limit, merit score, and educational level.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="process-step-card">
+        <span class="step-num-pill">03</span>
+        <div class="metric-icon-box bg-yellow-soft" style="width: 54px; height: 54px; font-size: 1.4rem; margin: 0.5rem auto 1.25rem;">
+          <i class="fas fa-file-upload"></i>
+        </div>
+        <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">
+          Apply & Upload
+        </h3>
+        <p style="font-size: 0.86rem; color: var(--slate-600); margin: 0;">
+          Complete our 5-step guided wizard and upload self-attested digital certificates.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="process-step-card">
+        <span class="step-num-pill">04</span>
+        <div class="metric-icon-box bg-green-soft" style="width: 54px; height: 54px; font-size: 1.4rem; margin: 0.5rem auto 1.25rem;">
+          <i class="fas fa-university"></i>
+        </div>
+        <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">
+          Direct DBT Credit
+        </h3>
+        <p style="font-size: 0.86rem; color: var(--slate-600); margin: 0;">
+          Track verification in real-time. Funds are credited directly to your bank account via PFMS.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Scholarships Showcase -->
+  <section style="background: var(--slate-100); padding: 5.5rem 0;">
+    <div class="container">
+      <div class="d-flex align-items-center justify-between flex-wrap gap-2 mb-4">
+        <div>
+          <span class="section-tag"><i class="fas fa-award"></i> Open Opportunities</span>
+          <h2 class="section-title" style="margin-bottom: 0;">Featured Scholarship Schemes</h2>
+        </div>
+        <a href="pages/scholarships.html" class="btn btn-primary">
+          Explore All 150+ Schemes <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Dynamic Scholarship Cards -->
+      <div id="featuredScholarshipsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem;">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SDG 4 Impact Showcase -->
+  <section class="container" id="sdgMission" style="padding: 5rem 1.5rem;">
+    <div class="card" style="background: linear-gradient(145deg, #07192e 0%, #0b2545 50%, #134074 100%); color: #fff; padding: 3.5rem; border: none; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);">
+      <div style="display: grid; grid-template-columns: 1fr 140px; gap: 2.5rem; align-items: center;" class="hero-grid">
+        <div>
+          <span class="badge" style="background: rgba(197, 25, 45, 0.35); color: #fca5a5; border: 1px solid #C5192D; margin-bottom: 1.25rem; font-size: 0.82rem;">
+            <i class="fas fa-globe"></i> UN Sustainable Development Goal 4
+          </span>
+          <h2 style="color: #fff; font-size: 2.25rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2;">
+            Ensuring Inclusive and Equitable Quality Education for All
+          </h2>
+          <p style="color: var(--slate-300); font-size: 1.05rem; line-height: 1.65; margin-bottom: 1.75rem;">
+            Financial barriers should never stop deserving students from achieving their educational dreams. By replacing manual bureaucracy with instant digital verification and Direct Benefit Transfer (DBT), ScholarSetu reduces college dropouts and upholds educational equity.
+          </p>
+          
+          <div class="d-flex gap-3 flex-wrap">
+            <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 0.85rem 1.35rem; border-radius: var(--radius-md);">
+              <h4 style="color: #34d399; font-size: 1.4rem; margin: 0; font-weight: 800;">100%</h4>
+              <p style="color: var(--slate-300); font-size: 0.78rem; margin: 0;">Direct Benefit Transfer</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 0.85rem 1.35rem; border-radius: var(--radius-md);">
+              <h4 style="color: #38bdf8; font-size: 1.4rem; margin: 0; font-weight: 800;">70% Faster</h4>
+              <p style="color: var(--slate-300); font-size: 0.78rem; margin: 0;">Verification Turnaround</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 0.85rem 1.35rem; border-radius: var(--radius-md);">
+              <h4 style="color: #fde68a; font-size: 1.4rem; margin: 0; font-weight: 800;">Zero</h4>
+              <p style="color: var(--slate-300); font-size: 0.78rem; margin: 0;">Middleman Fees</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <img src="assets/icons/sdg4.svg" alt="SDG 4 Quality Education" style="width: 135px; height: 135px; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,0.4); border-radius: 18px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why ScholarSetu Feature Comparison Grid -->
+  <section class="container" style="padding-bottom: 5rem;">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-check-double"></i> Digital Transformation</span>
+      <h2 class="section-title">Why ScholarSetu?</h2>
+      <p class="section-subtitle">Transforming manual, fragmented scholarship administration into an automated national network.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+      <div class="card card-hover" style="padding: 1.75rem;">
+        <div class="metric-icon-box bg-blue-soft mb-3"><i class="fas fa-bolt"></i></div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">Instant Status Tracking</h3>
+        <p style="font-size: 0.88rem; color: var(--slate-600); margin: 0;">Students monitor live progress from application submission through college scrutiny and final DBT credit.</p>
+      </div>
+
+      <div class="card card-hover" style="padding: 1.75rem;">
+        <div class="metric-icon-box bg-green-soft mb-3"><i class="fas fa-shield-alt"></i></div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">Tamper-Proof Verification</h3>
+        <p style="font-size: 0.88rem; color: var(--slate-600); margin: 0;">Institutional verification officers digitally inspect income certificates and academic transcripts against college databases.</p>
+      </div>
+
+      <div class="card card-hover" style="padding: 1.75rem;">
+        <div class="metric-icon-box bg-teal-soft mb-3"><i class="fas fa-university"></i></div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950);">Zero Leakage DBT</h3>
+        <p style="font-size: 0.88rem; color: var(--slate-600); margin: 0;">Direct integration with PFMS ensures 100% of approved sanction funds reach the student's active bank account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Accordion Section -->
+  <section class="container" id="faqSection" style="padding-bottom: 5.5rem;">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-info-circle"></i> Help & FAQs</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Find immediate answers regarding eligibility rules, institutional verification, and direct benefit disbursement.</p>
+    </div>
+
+    <div class="faq-accordion-group">
+      <!-- FAQ 1 -->
+      <div class="faq-item active">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h4><i class="fas fa-question-circle text-primary"></i> Who is eligible to apply through ScholarSetu?</h4>
+          <i class="fas fa-chevron-down faq-chevron"></i>
+        </div>
+        <div class="faq-body">
+          <p>Any student enrolled in an accredited secondary, post-matric, undergraduate, diploma, or postgraduate program meeting specific scheme family income limits and minimum academic merit criteria can apply online.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h4><i class="fas fa-university text-primary"></i> How does the Institutional Document Verification work?</h4>
+          <i class="fas fa-chevron-down faq-chevron"></i>
+        </div>
+        <div class="faq-body">
+          <p>Once you submit your application, it appears in your college/university's Verification Desk. Verification officers cross-reference your enrollment, attendance, and certificates before endorsing and forwarding to the Ministry.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h4><i class="fas fa-money-check-alt text-primary"></i> How are approved scholarship funds disbursed?</h4>
+          <i class="fas fa-chevron-down faq-chevron"></i>
+        </div>
+        <div class="faq-body">
+          <p>Approved funds are credited directly to your Aadhaar-seeded bank account through the Public Financial Management System (PFMS) Direct Benefit Transfer (DBT) gateway with zero middleman deductions.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h4><i class="fas fa-folder-open text-primary"></i> What certificates are required during application?</h4>
+          <i class="fas fa-chevron-down faq-chevron"></i>
+        </div>
+        <div class="faq-body">
+          <p>Standard requirements include Aadhaar/National ID, Competent Authority Income Certificate, previous academic transcript/marksheet, and bank account passbook copy showing IFSC code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Public Footer -->
+  <footer class="public-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="assets/logos/emblem.svg" alt="Emblem" style="width: 40px; height: 40px;">
+          <h3 style="margin: 0; color: #fff;">ScholarSetu</h3>
+        </div>
+        <p>
+          Centralized Digital Scholarship Management Portal designed to bridge educational inequity, streamline institutional verification, and automate government sanction and disbursement workflows.
+        </p>
+        <div class="sdg4-banner">
+          <img src="assets/icons/sdg4.svg" alt="SDG 4" class="sdg4-banner-icon">
+          <div class="sdg4-banner-text">
+            <strong>Aligned with UN SDG 4</strong><br>
+            Quality Education for All
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Portal Home</a></li>
+          <li><a href="pages/scholarships.html">Find Scholarships</a></li>
+          <li><a href="pages/login.html">Login Portal</a></li>
+          <li><a href="pages/register.html">Student Registration</a></li>
+          <li><a href="#quickPortalWidget">Application Tracker</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>User Roles</h4>
+        <ul class="footer-links">
+          <li><a href="pages/student-dashboard.html">Student Portal</a></li>
+          <li><a href="pages/institution-dashboard.html">Institution Verification</a></li>
+          <li><a href="pages/authority-dashboard.html">Ministry Sanction Wing</a></li>
+          <li><a href="pages/disbursement.html">DBT Disbursement</a></li>
+          <li><a href="pages/reports.html">Analytics & Reports</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>National Helpdesk</h4>
+        <p style="font-size: 0.82rem; color: var(--slate-400);">For applicant assistance or technical inquiries:</p>
+        <div class="helpline-box">
+          <div class="phone"><i class="fas fa-headset"></i> 1800-11-8005</div>
+          <p>Toll Free (9:00 AM - 6:00 PM, Mon-Sat)</p>
+          <p style="margin-top: 0.35rem; color: #a7f3d0;"><i class="fas fa-envelope"></i> helpdesk-scholarsetu@gov.in</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div>&copy; 2026 National Digital Scholarship Portal (ScholarSetu). All Rights Reserved.</div>
+      <div class="academic-disclaimer">
+        <i class="fas fa-graduation-cap"></i> <strong>Academic Prototype:</strong> Developed for Software Engineering Code Review & Evaluation (Case Study 4).
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/demo-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Hero Tab Switcher
+    function switchHeroTab(tabName) {
+      document.querySelectorAll('.hero-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('tabContentTrack').style.display = 'none';
+      document.getElementById('tabContentSearch').style.display = 'none';
+      document.getElementById('tabContentEligibility').style.display = 'none';
+
+      if (tabName === 'track') {
+        document.getElementById('tabBtnTrack').classList.add('active');
+        document.getElementById('tabContentTrack').style.display = 'block';
+      } else if (tabName === 'search') {
+        document.getElementById('tabBtnSearch').classList.add('active');
+        document.getElementById('tabContentSearch').style.display = 'block';
+      } else if (tabName === 'eligibility') {
+        document.getElementById('tabBtnEligibility').classList.add('active');
+        document.getElementById('tabContentEligibility').style.display = 'block';
+      }
+    }
+
+    // Quick track handler
+    function handleQuickTrack() {
+      const input = document.getElementById('quickTrackInput');
+      const id = input ? input.value.trim() : '';
+      if (!id) {
+        DSMS.showToast('Please enter an Application ID (e.g. SCH-2026-00125).', 'warning');
+        return;
+      }
+      window.location.href = `pages/application-status.html?id=${encodeURIComponent(id)}`;
+    }
+
+    // Hero Search Handler
+    function handleHeroSearch() {
+      const keyword = document.getElementById('heroSearchKeyword')?.value.trim();
+      const cat = document.getElementById('heroSearchCategory')?.value;
+      window.location.href = `pages/scholarships.html?q=${encodeURIComponent(keyword || '')}&cat=${encodeURIComponent(cat || 'all')}`;
+    }
+
+    // Instant Eligibility Checker
+    function checkInstantEligibility() {
+      const score = Number(document.getElementById('eligibilityScore')?.value || 0);
+      const income = Number(document.getElementById('eligibilityIncome')?.value || 0);
+      const list = DSMS.getStore('scholarships', []);
+      const matches = list.filter(s => score >= s.minScore && income <= s.incomeLimit);
+
+      DSMS.showToast(`Found ${matches.length} matching scholarship schemes for your criteria!`, 'success');
+      setTimeout(() => {
+        window.location.href = 'pages/scholarships.html';
+      }, 900);
+    }
+
+    // Accordion Toggle
+    function toggleFaq(headerEl) {
+      const item = headerEl.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    }
+
+    // Render Featured Scholarships dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('featuredScholarshipsGrid');
+      if (!container) return;
+
+      const scholarships = DSMS.getStore('scholarships', []);
+      const featured = scholarships.filter(s => s.featured).slice(0, 3);
+
+      container.innerHTML = featured.map(s => `
+        <div class="card card-hover" style="display: flex; flex-direction: column;">
+          <div class="card-header">
+            <span class="badge badge-info"><i class="fas fa-tag"></i> ${s.category}</span>
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--danger-solid);">
+              <i class="far fa-calendar-alt"></i> Closes: ${DSMS.formatDate(s.deadline)}
+            </span>
+          </div>
+          <div class="card-body" style="flex: 1;">
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--brand-navy-950); line-height: 1.3;">
+              ${s.title}
+            </h3>
+            <p style="font-size: 0.8rem; color: var(--slate-500); font-weight: 600; margin-bottom: 0.85rem;">
+              <i class="fas fa-landmark"></i> ${s.provider}
+            </p>
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1rem;">
+              <div class="d-flex justify-between align-items-center">
+                <span style="font-size: 0.78rem; color: var(--slate-500); font-weight: 600;">Scholarship Grant</span>
+                <span style="font-size: 1.25rem; font-weight: 900; color: var(--accent-emerald-600);">${s.formattedAmount}</span>
+              </div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1rem; line-height: 1.5;">
+              ${s.description.substring(0, 115)}...
+            </p>
+            <div style="font-size: 0.78rem; color: var(--slate-500); margin-bottom: 0.5rem;">
+              <strong>Eligibility:</strong> Min ${s.minScore}% marks &bull; Income &le; ${DSMS.formatINR(s.incomeLimit)}
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="pages/scholarship-details.html?id=${s.id}" class="btn btn-sm btn-outline">
+              <i class="fas fa-info-circle"></i> Details
+            </a>
+            <a href="pages/application.html?scheme=${s.id}" class="btn btn-sm btn-accent">
+              <i class="fas fa-paper-plane"></i> Apply Now
+            </a>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

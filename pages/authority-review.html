@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministry Sanction Review — Digital Scholarship Portal | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body style="background: var(--slate-100);">
+
+  <!-- Topbar Header -->
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="brand-emblem">
+        <div class="brand-text">
+          <h1>Scholar<span>Setu</span></h1>
+          <span class="brand-subtitle">MINISTRY SANCTION BOARD</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="authority-dashboard.html" class="btn btn-outline btn-sm">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container" style="max-width: 1040px; margin: 2.5rem auto 4rem; padding: 0 1rem;">
+    
+    <!-- Application Sanction Banner -->
+    <div class="card mb-4" style="background: linear-gradient(135deg, #07192e 0%, #0b2545 60%, #134074 100%); color: #fff; padding: 2rem; border-radius: var(--radius-xl);">
+      <div class="d-flex align-items-center justify-between flex-wrap gap-2 mb-2">
+        <div>
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--teal-400); text-transform: uppercase;">
+            Sanction Clearance Review
+          </span>
+          <h1 id="authReviewAppId" style="color: #fff; font-size: 1.8rem; font-family: monospace; font-weight: 900; margin: 0;">
+            SCH-2026-00120
+          </h1>
+        </div>
+        <div class="text-right">
+          <span style="font-size: 0.8rem; color: var(--slate-400); display: block;">Grant Allocation</span>
+          <span id="authSanctionAmount" style="font-size: 1.6rem; font-weight: 900; color: #34d399;">₹75,000</span>
+        </div>
+      </div>
+      <h3 id="authReviewScheme" style="color: #e2e8f0; font-size: 1.15rem; font-weight: 600; margin: 0;">
+        Digital Inclusion & STEM Innovation Fellowship
+      </h3>
+    </div>
+
+    <!-- Review Split Panels -->
+    <div class="review-split-layout">
+      
+      <!-- Left Column: Student Details & Institutional Audit Trail -->
+      <div>
+        <div class="info-section-card">
+          <div class="info-section-title"><i class="fas fa-user-check text-primary"></i> 1. Applicant & Institutional Verification Audit</div>
+          <div class="info-key-val-grid">
+            <div class="info-item">
+              <div class="label">Beneficiary Student</div>
+              <div class="value" id="authStudentName">Priya Nandakumar</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Email Address</div>
+              <div class="value" id="authStudentEmail">priya.n@example.com</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Institution</div>
+              <div class="value" id="authStudentInst">NIT Delhi</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Academic Merit Score</div>
+              <div class="value text-success" id="authStudentScore">92.1% (Top 5 percentile)</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Family Income</div>
+              <div class="value" id="authStudentIncome">₹2,40,000 / year</div>
+            </div>
+            <div class="info-item">
+              <div class="label">PFMS Bank Destination</div>
+              <div class="value" id="authStudentBank">Punjab National Bank (A/c: 1100987654321)</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; padding: 1rem; background: var(--success-bg); border: 1px solid var(--success-border); border-radius: var(--radius-md);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--success-text); text-transform: uppercase; margin-bottom: 0.25rem;">
+              <i class="fas fa-certificate"></i> College Verification Officer Endorsement:
+            </div>
+            <p id="authInstRemarks" style="font-size: 0.85rem; color: var(--slate-700); margin: 0; line-height: 1.4;">
+              All academic transcripts, attendance records (94%), and income certificates verified. Recommended with high priority.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Ministry Compliance Checklist -->
+      <div>
+        <div class="info-section-card" style="background: var(--white);">
+          <div class="info-section-title"><i class="fas fa-stamp text-primary"></i> 2. Ministry Statutory Compliance Checks</div>
+          <div class="form-check mb-2">
+            <input type="checkbox" id="checkBudget" checked>
+            <label class="form-check-label" for="checkBudget" style="font-size: 0.85rem;">
+              Annual Scheme Budget Allotment verified under Head #2202.
+            </label>
+          </div>
+          <div class="form-check mb-2">
+            <input type="checkbox" id="checkDuplicate" checked>
+            <label class="form-check-label" for="checkDuplicate" style="font-size: 0.85rem;">
+              No duplicate scholarship grant received under Central DBT scheme.
+            </label>
+          </div>
+          <div class="form-check mb-2">
+            <input type="checkbox" id="checkAadhaarSeeded" checked>
+            <label class="form-check-label" for="checkAadhaarSeeded" style="font-size: 0.85rem;">
+              Aadhaar NPCI Mapping active for Direct Benefit Transfer.
+            </label>
+          </div>
+        </div>
+
+        <div class="info-section-card" style="background: var(--slate-50);">
+          <div class="info-section-title"><i class="fas fa-shield-alt text-primary"></i> Sanction Authority Signature</div>
+          <p style="font-size: 0.82rem; color: var(--slate-600); margin-bottom: 0.5rem;">
+            Approving this application will generate an official digital Sanction Letter and trigger automated payment batch processing in the DBT module.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sticky Decision Action Bar -->
+    <div class="review-decision-sticky-bar">
+      <div>
+        <strong style="color: var(--primary-900); display: block;">Ministry Sanction Decision</strong>
+        <span style="font-size: 0.78rem; color: var(--slate-500);">Approving generates official sanction order & queues for DBT transfer.</span>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-danger" onclick="DSMS_AUTHORITY.rejectSanction()">
+          <i class="fas fa-times-circle"></i> Reject Sanction
+        </button>
+        <button type="button" class="btn btn-success btn-lg" onclick="DSMS_AUTHORITY.approveSanctionOrder()">
+          <i class="fas fa-stamp"></i> Grant Final Sanction Approval
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/applications.js"></script>
+  <script src="../js/authority.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_AUTHORITY.renderAuthorityReviewPage();
+    });
+  </script>
+</body>
+</html>

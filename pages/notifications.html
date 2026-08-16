@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Center — Digital Scholarship Management System | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="sidebar-brand-logo">
+        <div class="sidebar-brand-text">
+          <h2>Scholar<span>Setu</span></h2>
+          <span class="sidebar-role-badge role-student">Student Portal</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu-wrapper">
+        <div class="sidebar-section-label">Main Navigation</div>
+        <ul class="sidebar-menu">
+          <li><a href="student-dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> Dashboard Overview</a></li>
+          <li><a href="scholarships.html" class="sidebar-link"><i class="fas fa-search"></i> Find Scholarships</a></li>
+          <li><a href="application.html" class="sidebar-link"><i class="fas fa-file-signature"></i> Apply for Scheme</a></li>
+          <li><a href="documents.html" class="sidebar-link"><i class="fas fa-folder-open"></i> Document Vault</a></li>
+          <li><a href="notifications.html" class="sidebar-link active"><i class="fas fa-bell"></i> Notifications</a></li>
+          <li><a href="profile.html" class="sidebar-link"><i class="fas fa-user-circle"></i> My Profile</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-avatar" id="sidebarUserAvatar">AS</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Aarav Sharma</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">STUDENT</div>
+          </div>
+          <button class="sidebar-logout-btn" onclick="DSMS.logout()"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn"><i class="fas fa-bars"></i></button>
+          <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search alerts..."></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm btn-outline" onclick="DSMS.logout()">Logout</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content" style="max-width: 900px;">
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--primary-900);">
+              Notification Center
+              <span id="notifUnreadBadge" class="badge badge-warning ms-2" style="font-size: 0.8rem; display: none;"></span>
+            </h1>
+            <p class="page-subtitle">Real-time alerts regarding application verification, institutional status updates, and DBT disbursement.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="DSMS_NOTIF.markAllAsRead()">
+            <i class="fas fa-check-double"></i> Mark All as Read
+          </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="card mb-4" style="padding: 0.5rem 1rem;">
+          <div class="d-flex gap-2 flex-wrap" id="notifFilterTabs">
+            <button class="btn btn-sm btn-primary" onclick="setActiveFilterTab(this, 'all')">All Notifications</button>
+            <button class="btn btn-sm btn-outline" onclick="setActiveFilterTab(this, 'unread')">Unread Only</button>
+            <button class="btn btn-sm btn-outline" onclick="setActiveFilterTab(this, 'success')">Approvals & Success</button>
+            <button class="btn btn-sm btn-outline" onclick="setActiveFilterTab(this, 'warning')">Alerts & Deadlines</button>
+          </div>
+        </div>
+
+        <!-- Notifications Container -->
+        <div id="notificationsContainer">
+          <!-- Dynamic cards -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="notifEmptyState" class="card text-center" style="display: none; padding: 4rem 2rem;">
+          <i class="fas fa-bell-slash text-muted" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+          <h3 style="font-size: 1.25rem; color: var(--primary-900);">No Notifications</h3>
+          <p style="color: var(--slate-500); font-size: 0.9rem;">You are all caught up with your scholarship application updates.</p>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script>
+    function setActiveFilterTab(btn, filterType) {
+      document.querySelectorAll('#notifFilterTabs .btn').forEach(b => {
+        b.className = 'btn btn-sm btn-outline';
+      });
+      btn.className = 'btn btn-sm btn-primary';
+      DSMS_NOTIF.renderNotificationsPage(filterType);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_NOTIF.renderNotificationsPage('all');
+    });
+  </script>
+</body>
+</html>

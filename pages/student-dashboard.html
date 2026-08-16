@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Digital Scholarship Management System | ScholarSetu</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/emblem.svg">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Student Sidebar Navigation -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logos/emblem.svg" alt="Emblem" class="sidebar-brand-logo">
+        <div class="sidebar-brand-text">
+          <h2>Scholar<span>Setu</span></h2>
+          <span class="sidebar-role-badge role-student">Student Portal</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu-wrapper">
+        <div class="sidebar-section-label">Main Navigation</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="student-dashboard.html" class="sidebar-link active">
+              <i class="fas fa-th-large"></i> Dashboard Overview
+            </a>
+          </li>
+          <li>
+            <a href="scholarships.html" class="sidebar-link">
+              <i class="fas fa-search"></i> Find Scholarships
+            </a>
+          </li>
+          <li>
+            <a href="application.html" class="sidebar-link">
+              <i class="fas fa-file-signature"></i> Apply for Scheme
+            </a>
+          </li>
+          <li>
+            <a href="documents.html" class="sidebar-link">
+              <i class="fas fa-folder-open"></i> Document Vault
+            </a>
+          </li>
+          <li>
+            <a href="notifications.html" class="sidebar-link">
+              <i class="fas fa-bell"></i> Notifications
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link">
+              <i class="fas fa-user-circle"></i> My Profile
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-section-label">Quick Switch Demo</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="institution-dashboard.html" class="sidebar-link">
+              <i class="fas fa-university"></i> Institution Portal
+            </a>
+          </li>
+          <li>
+            <a href="authority-dashboard.html" class="sidebar-link">
+              <i class="fas fa-shield-alt"></i> Ministry Portal
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- User Profile Card in Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-avatar" id="sidebarUserAvatar">AS</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">Aarav Sharma</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">STUDENT</div>
+          </div>
+          <button class="sidebar-logout-btn" onclick="DSMS.logout()" title="Log out">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-main">
+      
+      <!-- Topbar Header -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search application ID, schemes..." onkeydown="if(event.key==='Enter') window.location.href='application-status.html?id='+this.value">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="notifications.html" class="topbar-icon-btn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge-dot" id="topbarNotifBadge"></span>
+          </a>
+          <a href="../index.html" class="btn btn-sm btn-outline" style="font-size: 0.82rem;">
+            <i class="fas fa-home"></i> Public Home
+          </a>
+          <button class="btn btn-sm btn-danger" onclick="DSMS.logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content Body -->
+      <main class="dashboard-content">
+        
+        <!-- Welcome Header -->
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--primary-900);">
+              Welcome, <span id="studentWelcomeName">Aarav</span> 👋
+            </h1>
+            <p class="page-subtitle">Track your scholarship applications, review verification stages, and manage uploaded certificates.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="scholarships.html" class="btn btn-outline">
+              <i class="fas fa-search"></i> Discover Schemes
+            </a>
+            <a href="application.html" class="btn btn-accent">
+              <i class="fas fa-plus"></i> New Application
+            </a>
+          </div>
+        </div>
+
+        <!-- Metric Stat Cards Grid -->
+        <div class="metrics-grid">
+          <!-- Total Applications -->
+          <div class="metric-card">
+            <div class="metric-data">
+              <div class="metric-label">Total Applications</div>
+              <h3 id="statTotalApps">1</h3>
+              <span class="metric-trend trend-neutral"><i class="fas fa-file-alt"></i> Lifetime registered</span>
+            </div>
+            <div class="metric-icon-box bg-blue-soft">
+              <i class="fas fa-file-contract"></i>
+            </div>
+          </div>
+
+          <!-- Pending Verification -->
+          <div class="metric-card border-warning">
+            <div class="metric-data">
+              <div class="metric-label">Under Verification</div>
+              <h3 id="statPendingApps" style="color: var(--warning-solid);">1</h3>
+              <span class="metric-trend trend-neutral"><i class="fas fa-clock"></i> Institution / Gov check</span>
+            </div>
+            <div class="metric-icon-box bg-yellow-soft">
+              <i class="fas fa-hourglass-half"></i>
+            </div>
+          </div>
+
+          <!-- Sanction Approved -->
+          <div class="metric-card border-success">
+            <div class="metric-data">
+              <div class="metric-label">Sanction Approved</div>
+              <h3 id="statApprovedApps" style="color: var(--accent-600);">0</h3>
+              <span class="metric-trend trend-up"><i class="fas fa-check-circle"></i> Direct benefit ready</span>
+            </div>
+            <div class="metric-icon-box bg-green-soft">
+              <i class="fas fa-award"></i>
+            </div>
+          </div>
+
+          <!-- Rejected Applications -->
+          <div class="metric-card border-danger">
+            <div class="metric-data">
+              <div class="metric-label">Action Required / Rejected</div>
+              <h3 id="statRejectedApps" style="color: var(--danger-solid);">0</h3>
+              <span class="metric-trend trend-neutral"><i class="fas fa-info-circle"></i> Check remarks</span>
+            </div>
+            <div class="metric-icon-box bg-red-soft">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mid Row: Applications Table + Status Chart / Notifications Widget -->
+        <div style="display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 1.5rem;" class="review-split-layout">
+          
+          <!-- Recent Applications Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-history text-primary"></i> My Scholarship Applications</h3>
+              <a href="application.html" class="btn btn-sm btn-outline"><i class="fas fa-plus"></i> Apply New</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Application ID</th>
+                    <th>Scholarship Scheme</th>
+                    <th>Grant</th>
+                    <th>Pipeline Progress</th>
+                    <th>Current Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="studentAppsTableBody">
+                  <!-- Dynamic rows generated by student.js -->
+                </tbody>
+              </table>
+            </div>
+            <div id="studentAppsEmptyState" class="p-4 text-center" style="display: none;">
+              <p class="text-muted mb-2">You haven't submitted any scholarship applications yet.</p>
+              <a href="scholarships.html" class="btn btn-sm btn-primary">Find Scholarships to Apply</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Status Doughnut Chart & Recent Updates Widget -->
+          <div class="d-flex flex-column gap-3">
+            
+            <!-- Application Status Distribution Chart -->
+            <div class="card" style="padding: 1.5rem;">
+              <h3 class="card-title mb-3" style="font-size: 1.05rem;">
+                <i class="fas fa-chart-pie text-primary"></i> Application Status Overview
+              </h3>
+              <div style="height: 190px; position: relative;">
+                <canvas id="studentStatusChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Recent Notifications & System Alerts -->
+            <div class="card" style="padding: 1.25rem 1.5rem;">
+              <div class="d-flex align-items-center justify-between mb-2">
+                <h3 class="card-title" style="font-size: 1.05rem;"><i class="fas fa-bell text-primary"></i> Recent Alerts</h3>
+                <a href="notifications.html" style="font-size: 0.78rem; font-weight: 600;">View All</a>
+              </div>
+              <div id="dashboardNotifWidget">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/student.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      DSMS_STUDENT.renderDashboard();
+    });
+  </script>
+</body>
+</html>
